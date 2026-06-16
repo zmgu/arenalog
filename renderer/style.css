@@ -957,3 +957,33 @@ body {
   color: #1a1a1a; font-weight: 600;
 }
 .guide-btn-primary:hover { background: #d4aa4a; }
+
+/* ── About modal ──────────────────────────────────────────────────────────── */
+.about-titlebar {
+  background: #252525;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 0.5px solid #444;
+}
+.about-titlebar-left { display: flex; align-items: center; gap: 8px; padding-left: 10px; }
+.about-titlebar-icon { width: 18px; height: 18px; border-radius: 4px; flex-shrink: 0; }
+.about-titlebar-title {
+  font-size: 13px;
+  font-family: 'Pretendard', 'Malgun Gothic', sans-serif;
+  font-weight: 600;
+  background: linear-gradient(to bottom, #FFF5CC 0%, #D4A840 30%, #C89B3C 60%, #8B6914 85%, #6B4400 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+#modal-about .modal-box { width: 240px; }
+.about-body { text-align: center; padding-top: 16px; }
+.about-icon { width: 52px; height: 52px; border-radius: 12px; }
+.about-app-name { font-size: 16px; font-weight: 600; color: #e0e0e0; margin-top: 10px; }
+.about-tagline { font-size: 11px; color: #777; margin-top: 5px; }
+.about-meta { display: flex; flex-direction: column; gap: 6px; text-align: left; }
+.about-meta-row { display: flex; justify-content: space-between; font-size: 11px; }
+.about-meta-label { color: #666; }
+.about-meta-value { color: #bbb; }

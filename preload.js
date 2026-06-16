@@ -25,5 +25,6 @@ contextBridge.exposeInMainWorld('api', {
   fetchUrlJson: (url) => ipcRenderer.invoke('fetch-url-json', url),
   validateApiKey: (key) => ipcRenderer.invoke('validate-api-key', key),
   openExternal: (url) => ipcRenderer.invoke('open-external', url),
+  getAppVersion: () => ipcRenderer.invoke('get-app-version'),
   log: (...args) => ipcRenderer.send('renderer-log', ...args),
 });

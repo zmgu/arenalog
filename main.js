@@ -217,6 +217,8 @@ ipcMain.handle('open-external', (_, url) => {
   if (allowed.test(url)) shell.openExternal(url);
 });
 
+ipcMain.handle('get-app-version', () => app.getVersion());
+
 ipcMain.handle('validate-summoner', async (_, gameName, tagLine) => {
   const url = `https://asia.api.riotgames.com/riot/account/v1/accounts/by-riot-id/${encodeURIComponent(gameName)}/${encodeURIComponent(tagLine)}`;
   const res = await axios.get(url, getRiotOpts());

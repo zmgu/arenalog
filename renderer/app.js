@@ -1428,6 +1428,16 @@ function showError(msg) {
 $('modal-error-close').addEventListener('click', () => closeModal('modal-error'));
 $('modal-error-ok').addEventListener('click', () => closeModal('modal-error'));
 
+// ── About modal ────────────────────────────────────────────────────────────
+$('btn-about').addEventListener('click', async () => {
+  closeAccountDropdown();
+  const ver = await window.api.getAppVersion();
+  $('about-version').textContent = `v${ver}`;
+  openModal('modal-about');
+});
+$('modal-about-close').addEventListener('click', () => closeModal('modal-about'));
+$('modal-about-ok').addEventListener('click', () => closeModal('modal-about'));
+
 // ── Titlebar augment reel ──────────────────────────────────────────────────
 (function initAugReel() {
   const FILES  = ['능.webp', '능더능.webp', '능더능더능.webp'];
