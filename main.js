@@ -247,11 +247,12 @@ ipcMain.handle('fetch-match-ids', async (_, puuid, count = 20, startTime = null)
   };
   const safe404 = (err) => { if (err?.response?.status === 404) return { data: [] }; throw err; };
   try {
-    const [res1700, res1750] = await Promise.all([
+    const [res1700, res1750, res1710] = await Promise.all([
       axios.get(buildUrl(1700), getRiotOpts()).catch(safe404),
       axios.get(buildUrl(1750), getRiotOpts()).catch(safe404),
+      axios.get(buildUrl(1710), getRiotOpts()).catch(safe404),
     ]);
-    const merged = [...new Set([...res1700.data, ...res1750.data])];
+    const merged = [...new Set([...res1700.data, ...res1750.data, ...res1710.data])];
     console.log('[fetch-match-ids] arena count:', merged.length, '| first:', merged[0]);
     return merged;
   } catch (err) {

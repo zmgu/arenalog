@@ -6,7 +6,7 @@ function escapeHtml(str) {
 const pad2 = n => String(n).padStart(2, '0');
 
 // ── State ──────────────────────────────────────────────────────────────────
-const ARENA_QUEUE_IDS = new Set([1700, 1750]);
+const ARENA_QUEUE_IDS = new Set([1700, 1750, 1710]);
 // rarity=4 는 게임 내 효과(화학공학 부패기, 양의 안식처 등)로 일반 증강이 아님
 // rarity: 0=실버, 1=골드, 2=프리즘, 4=게임효과(제외)
 const AUG_EXCLUDE = new Set(['증강 강화', '증강 슬롯 획득', '증강 교체', '증강 슬롯 추가']);
