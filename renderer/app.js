@@ -614,7 +614,7 @@ function updateTopAugStat() {
   for (const match of cache.matchHistory) {
     if (!isArenaMatch(match)) continue;
     const p = getMyParticipant(match);
-    if (!p) continue;
+    if (!p || p.placement !== 1) continue;
     for (let i = 1; i <= AUGMENT_SLOT_COUNT; i++) {
       const augId = p[`playerAugment${i}`];
       if (augId && cache.augments[augId]) {
