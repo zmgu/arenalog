@@ -54,6 +54,10 @@ summoner_name, tag_line, puuid, last_sync_at, riot_api_key
 
 **`match_cache.json`** — 매치 상세 데이터 캐시 (최대 200개, 오래된 순 삭제)
 
+**`arena_archive.jsonl`** — 수집기가 쌓는 영구 아카이브 (상한 없음, 매치 1건 = 1줄)
+**`arena_archive.state.json`** — 수집기 마지막 실행 요약
+**`collector.log`** — 수집기 실행 로그 (2MB 초과 시 `.1` 로테이션)
+
 ---
 
 ## 초기 로딩 전략
@@ -141,7 +145,7 @@ window.cache = {
 
 ## 매치 히스토리
 
-- 아레나 큐(1700, 1750, 1710)만 필터링
+- 아레나 큐(1700, 1710, 1740, 1750)만 필터링
 - 카드: 챔피언 아이콘 + 챔피언명 + 날짜 + 등수 배지
 - 등수별 border-left 2px 색상 구분
 - 카드 클릭 시 증강/아이템 영역 펼침
@@ -164,7 +168,8 @@ window.cache = {
 ## Riot API
 
 - API 키: `settings.json` 또는 환경변수 `RIOT_API_KEY` (하드코딩 금지)
-- 아레나 큐 타입: 1700, 1750, 1710 (1710: 패치 26.10에서 추가된 3v3v3v3v3v3 포맷, Riot 공식 queues.json 미반영)
+- 아레나 큐 타입: 1700(Arena), 1710(Arena 16인 로비), 1740(Bravery Arena), 1750(Arena 3x6)
+  - 1700, 1710은 Riot 공식 queues.json 등재 / 1740, 1750은 CDragon queues.json에만 존재
 - 개발용 키: 24시간마다 만료, Rate Limit 20req/1초 · 100req/2분
 
 ### 엔드포인트
@@ -180,6 +185,37 @@ GET https://ddragon.leagueoflegends.com/cdn/{version}/img/champion/{championId}.
 GET https://ddragon.leagueoflegends.com/cdn/{version}/data/ko_KR/item.json
 GET https://ddragon.leagueoflegends.com/cdn/{version}/img/item/{itemId}.png
 GET https://raw.communitydragon.org/latest/cdragon/arena/ko_kr.json
+```
+
+---
+
+## 매치 수집기 (`collector/`)
+
+Riot 이 매치 데이터를 만료시키기 전에 아레나 매치를 영구 보관하는 **스탠드얼론 CLI**.
+Electron 앱과 독립 실행되며 Windows 작업 스케줄러로 주기 수집한다. 상세는 `collector/README.md`.
+
+```
+collector/collect.js        오케스트레이션 + CLI
+collector/lib/config.js     userData 폴더 탐색, 키/puuid 해석
+collector/lib/riot.js       Riot 클라이언트 + 슬라이딩 윈도우 레이트 리미터
+collector/lib/archive.js    슬림 변환, JSONL 인덱스/append, 통계
+collector/install-task.ps1  작업 스케줄러 등록/해제
+```
+
+- `count` 100은 **요청당** 상한일 뿐 `start` 오프셋으로 계속 페이징 가능
+- 진짜 한계는 Riot 의 매치 보존 기간이며 **계정별이 아니라 매치 단위(전역)** — 같이 플레이한
+  사람의 히스토리를 타고 들어가도 더 과거로는 못 간다
+- 원본(약 137KB/매치)에서 앱이 쓰는 필드만 남겨 약 8KB/매치로 저장 (17배 축소).
+  `{ metadata, info.participants[] }` 구조를 유지해 renderer 렌더링 경로에 그대로 투입 가능
+- 첫 실행 시 `match_cache.json` 에서 API 호출 없이 시드를 가져옴
+- 레이트 리밋 18req/1초 · 95req/2분, 429 는 `Retry-After` 준수 후 재시도
+- 종료 코드: `0` 성공 / `1` 오류 / `2` API 키 만료·무효
+- 개발용 키는 24시간 만료라 무인 운영하려면 매일 갱신 또는 프로덕션 키 필요
+
+```
+npm run collect         증분 수집 (스케줄 실행용)
+npm run collect:full    전체 백필
+npm run collect:stats   아카이브 현황
 ```
 
 ---

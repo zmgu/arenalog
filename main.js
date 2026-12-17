@@ -246,13 +246,13 @@ ipcMain.handle('fetch-match-ids', async (_, puuid, count = 20, startTime = null)
     return url;
   };
   const safe404 = (err) => { if (err?.response?.status === 404) return { data: [] }; throw err; };
+  // 1700: Arena / 1710: Arena 16인 로비 / 1740: Bravery Arena / 1750: Arena 3x6
+  const ARENA_QUEUES = [1700, 1710, 1740, 1750];
   try {
-    const [res1700, res1750, res1710] = await Promise.all([
-      axios.get(buildUrl(1700), getRiotOpts()).catch(safe404),
-      axios.get(buildUrl(1750), getRiotOpts()).catch(safe404),
-      axios.get(buildUrl(1710), getRiotOpts()).catch(safe404),
-    ]);
-    const merged = [...new Set([...res1700.data, ...res1750.data, ...res1710.data])];
+    const results = await Promise.all(
+      ARENA_QUEUES.map((queue) => axios.get(buildUrl(queue), getRiotOpts()).catch(safe404))
+    );
+    const merged = [...new Set(results.flatMap((res) => res.data))];
     console.log('[fetch-match-ids] arena count:', merged.length, '| first:', merged[0]);
     return merged;
   } catch (err) {

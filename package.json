@@ -1,11 +1,14 @@
 {
   "name": "arenolog",
-  "version": "1.1.6",
+  "version": "1.1.7",
   "description": "리그 오브 레전드 아레나 60챔피언 우승 트래커",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "build": "electron-builder"
+    "build": "electron-builder",
+    "collect": "node collector/collect.js",
+    "collect:full": "node collector/collect.js --full",
+    "collect:stats": "node collector/collect.js --stats"
   },
   "devDependencies": {
     "electron": "^28.0.0",
