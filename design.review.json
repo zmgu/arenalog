@@ -1,0 +1,19 @@
+{
+  "tokens": "1.1",
+  "platform": "desktop",
+  "screens": [
+    {
+      "name": "loading",
+      "goal": "플레이어가 앱의 초기 데이터 로딩 진행 상태를 확인한다.",
+      "target": "renderer/index.html",
+      "ready": "#loading-pct",
+      "evidence": {
+        "hierarchy": "",
+        "states": "",
+        "keyboardZoom": "",
+        "appWindow": "",
+        "themes": ""
+      }
+    }
+  ]
+}
